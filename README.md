@@ -41,7 +41,7 @@ Follow these rules.
 
 | plugin | source | role |
 |---|---|---|
-| `inventory` | [inventory-plugin](https://github.com/protoLabsAI/inventory-plugin), floor `v0.19.1` | Lots and pieces, bins and QR labels, phone scan intake, item photos, listing drafts, paste-a-sale, packing, aging stock, lot P&L, and the **Inventory** view |
+| `inventory` | [inventory-plugin](https://github.com/protoLabsAI/inventory-plugin), [pinned version](protoagent.bundle.yaml) | Lots and pieces, bins and QR labels, phone scan intake, item photos, listing drafts, paste-a-sale, packing, aging stock, lot P&L, and the **Inventory** view |
 | `artifact` | builtin | Side-by-side price and profit comparisons |
 | `notes` | builtin | Decisions and loose ends between sessions |
 
@@ -62,6 +62,19 @@ plugin. Install it separately for sold price research, deal watches and unpublis
 US Seller Hub drafts. Follow its setup guide to configure seller access if you
 want direct draft submission. Review the listing and add local photos in Seller
 Hub before you publish.
+
+## Check your eBay account
+
+With eBay Merchant 0.7 or newer and a connected US seller account, open **Inventory → eBay**
+and select **Sync now**. For automatic reads, enable **Sync my seller account** under
+eBay Merchant settings. It refreshes while the agent runs. Ask “Which of my listings
+went 30 days without selling?” or “What did I sell last month?”
+
+The view matches exact eBay listing IDs in saved links and Inventory item IDs used as
+SKUs. Check missing links before creating a duplicate listing. Seller reads leave
+Inventory records and eBay listings unchanged. Your own recent sales and saved
+marketplace comparisons work without a browser. New marketplace sold searches can
+open one.
 
 ## Create an agent
 
