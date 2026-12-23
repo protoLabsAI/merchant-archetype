@@ -34,22 +34,27 @@ The persona is protoAgent's `merchant` soul preset:
 
 | plugin | source | role |
 |---|---|---|
-| `inventory` | [inventory-plugin](https://github.com/protoLabsAI/inventory-plugin), floor `v0.16.2` | Lots and pieces, bins and QR labels, phone scan intake, listing drafts, paste-a-sale, packing, aging stock, lot P&L, and the **Inventory** view |
+| `inventory` | [inventory-plugin](https://github.com/protoLabsAI/inventory-plugin), floor `v0.19.1` | Lots and pieces, bins and QR labels, phone scan intake, item photos, listing drafts, paste-a-sale, packing, aging stock, lot P&L, and the **Inventory** view |
 | `artifact` | builtin | Side-by-side price and profit comparisons |
 | `notes` | builtin | Decisions and loose ends between sessions |
 
-The bundle explicitly enables all three: `inventory` is disabled by author default. The persona
-lives in core as the `merchant` preset; the picker catalog row also lives in core and supplies
-the id `merchant`.
+The bundle explicitly enables all three: `inventory` is disabled by author default. The bundle requests the `merchant` persona on hosts that provide it.
 
 Two optional setup questions: your timezone (for the weekly review's schedule) and whether to
 turn the weekly review on. Everything else uses the plugin's defaults.
 
-**Not included: eBay sold comps.** The separate [ebay plugin](https://github.com/protoLabsAI/ebay-plugin)
-reads eBay's sold listings through a browser session you sign in to. It isn't in protoAgent's
-catalog, because automated access to eBay is restricted by eBay's user agreement, so this bundle
-leaves it out. Without it, the agent prices from what it can research on the web and what you
-confirm, and labels the basis honestly.
+## Prepare listing photos and drafts
+
+In a regular Merchant chat, attach multiple item photos and say “Save these to item
+BB-014 and prepare a draft.” You can also open the item and select **Add photos**.
+For stock images, request a selection in chat and check the product variant and
+license before choosing. For a used item, use your own photos in the listing.
+
+[eBay Merchant](https://github.com/protoLabsAI/ebay-plugin#readme) is an optional
+plugin. Install it separately for sold price research, deal watches and unpublished
+US Seller Hub drafts. Follow its setup guide to configure seller access if you
+want direct draft submission. Review the listing and add local photos in Seller
+Hub before you publish.
 
 ## Create an agent
 
@@ -58,8 +63,7 @@ loader refuses it on older cores. Printed QR labels open their item or bin in th
 protoAgent ≥ 0.227.0. Scanning a box in needs a vision-capable model. The bundle targets
 `0.229.0` for verification. Bundles cannot enforce a core floor themselves.
 
-The `merchant` soul preset ships with the protoAgent PR adding the catalog row. On older cores
-without that preset, `soul_preset` falls back to the base persona.
+If your host lacks the `merchant` preset, `soul_preset` falls back to the base persona.
 
 Merchant is **held** from the new-agent picker until it has been tested end to end.
 
@@ -74,11 +78,9 @@ preset, paste the persona into **Advanced ▸ Persona** during setup.
 
 ### From the API
 
-Fetch the core persona and send it inline, so the host need not already ship the preset:
+Save your Merchant instructions as `merchant.md` and send them inline with the request.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/protoLabsAI/protoAgent/main/config/soul-presets/merchant.md -o merchant.md
-
 jq -n --rawfile soul merchant.md '{
   name: "merchant",
   bundle: "https://github.com/protoLabsAI/merchant-archetype",

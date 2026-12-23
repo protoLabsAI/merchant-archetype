@@ -62,9 +62,7 @@ config_inputs:
 # fresh agent: the database lives in the agent's own plugin store, label links work
 # out the agent's own address, and aging tiers start at 45 / 90 / 120 days.
 #
-# Not included on purpose: the ebay plugin (sold comps through a signed-in eBay
-# browser session). It is unlisted in protoAgent's catalog; prices here come from
-# what the agent can research and what the operator confirms. See README.
+# eBay Merchant stays optional. See README for photo and seller draft setup.
 
 # Agent archetype (ADR 0100): presents this bundle as "Merchant" once installed.
 # `soul_preset` gives a DIRECT `plugin install <url>` the persona on a host that
