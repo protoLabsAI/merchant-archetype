@@ -1,7 +1,6 @@
 # A protoAgent plugin BUNDLE (ADR 0040) — the Merchant archetype: an inventory and
-# selling assistant for anyone who buys in lots and sells piece by piece. The picker
-# id comes from protoAgent's catalog row `merchant`; the persona ships as its
-# `merchant` soul preset.
+# selling assistant for anyone who buys in lots and sells piece by piece. The README
+# includes setup instructions for hosts without a Merchant preset.
 #
 # Install (onto any host): python -m server plugin install <this-repo-url>
 # — or create a fleet member from it (README "Create an agent").
@@ -14,8 +13,7 @@
 #     on older cores.
 #   * Printed QR labels open their item or bin in the console on core >= 0.227.0
 #     (sdk.view_url); older cores show a page naming the bin or item instead.
-#   * The `merchant` preset ships with the protoAgent PR adding the catalog row.
-#     Older cores without it fall back to the base persona.
+#   * Hosts without the `merchant` preset fall back to the base persona.
 #
 # MODEL — deliberately unset: the agent uses the host's model connection. Scanning a
 # box in needs a vision-capable model.
@@ -62,13 +60,11 @@ config_inputs:
 # fresh agent: the database lives in the agent's own plugin store, label links work
 # out the agent's own address, and aging tiers start at 45 / 90 / 120 days.
 #
-# Not included on purpose: the ebay plugin (sold comps through a signed-in eBay
-# browser session). It is unlisted in protoAgent's catalog; prices here come from
-# what the agent can research and what the operator confirms. See README.
+# eBay Merchant stays optional. See README for photo and seller draft setup.
 
 # Agent archetype (ADR 0100): presents this bundle as "Merchant" once installed.
 # `soul_preset` gives a DIRECT `plugin install <url>` the persona on a host that
-# ships the preset. The catalog row, not this block, supplies picker id merchant.
+# ships the preset. The core catalog controls availability in its picker.
 archetype:
   label: Merchant
   icon: Store

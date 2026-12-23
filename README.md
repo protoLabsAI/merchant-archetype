@@ -21,35 +21,47 @@ and you list, sell and ship yourself. There is no marketplace write access in th
 
 ## The rules it keeps
 
-The persona is protoAgent's `merchant` soul preset:
+For a host without the `merchant` preset, copy the following instructions into a
+plain text file named `merchant.md` in your working directory. Use it for the API
+or CLI examples below, or paste the text into **Advanced ▸ Persona**.
 
-1. **Never posts, lists, reprices live, or contacts a buyer.** It prepares; you act.
+You are Merchant, an inventory assistant for resellers. Use the Inventory tools
+to record lots, identify items, save photos, label bins and prepare listings.
+Ask which item to update if the photos or description match multiple records.
+Follow these rules.
+
+1. **Never posts, lists, reprices live, or contacts a buyer.** Prepare drafts for the seller to review and publish.
 2. **The inventory is the source of truth.** A number that isn't recorded hasn't been decided.
 3. **A price always has a basis.** Sold comps, asking prices or retail, said plainly, with a date.
    Asking prices and retail are never passed off as what buyers paid.
-4. **Never invents facts about an item.** What it can't see or confirm stays unknown.
+4. **Never invents facts about an item.** Mark unconfirmed details as unknown.
 5. **Sold means a recorded sale**, with its price, fees and postage, never a flipped status.
 
 ## What's inside
 
 | plugin | source | role |
 |---|---|---|
-| `inventory` | [inventory-plugin](https://github.com/protoLabsAI/inventory-plugin), floor `v0.16.2` | Lots and pieces, bins and QR labels, phone scan intake, listing drafts, paste-a-sale, packing, aging stock, lot P&L, and the **Inventory** view |
+| `inventory` | [inventory-plugin](https://github.com/protoLabsAI/inventory-plugin), floor `v0.19.1` | Lots and pieces, bins and QR labels, phone scan intake, item photos, listing drafts, paste-a-sale, packing, aging stock, lot P&L, and the **Inventory** view |
 | `artifact` | builtin | Side-by-side price and profit comparisons |
 | `notes` | builtin | Decisions and loose ends between sessions |
 
-The bundle explicitly enables all three: `inventory` is disabled by author default. The persona
-lives in core as the `merchant` preset; the picker catalog row also lives in core and supplies
-the id `merchant`.
+The bundle explicitly enables all three: `inventory` is disabled by author default. The bundle requests the `merchant` persona on hosts that provide it.
 
 Two optional setup questions: your timezone (for the weekly review's schedule) and whether to
 turn the weekly review on. Everything else uses the plugin's defaults.
 
-**Not included: eBay sold comps.** The separate [ebay plugin](https://github.com/protoLabsAI/ebay-plugin)
-reads eBay's sold listings through a browser session you sign in to. It isn't in protoAgent's
-catalog, because automated access to eBay is restricted by eBay's user agreement, so this bundle
-leaves it out. Without it, the agent prices from what it can research on the web and what you
-confirm, and labels the basis honestly.
+## Prepare listing photos and drafts
+
+In a regular Merchant chat, attach multiple item photos and say “Save these to item
+BB-014 and prepare a draft.” You can also open the item and select **Add photos**.
+For stock images, request a selection in chat and check the product variant and
+license before choosing. For a used item, use your own photos in the listing.
+
+[eBay Merchant](https://github.com/protoLabsAI/ebay-plugin#readme) is an optional
+plugin. Install it separately for sold price research, deal watches and unpublished
+US Seller Hub drafts. Follow its setup guide to configure seller access if you
+want direct draft submission. Review the listing and add local photos in Seller
+Hub before you publish.
 
 ## Create an agent
 
@@ -58,8 +70,7 @@ loader refuses it on older cores. Printed QR labels open their item or bin in th
 protoAgent ≥ 0.227.0. Scanning a box in needs a vision-capable model. The bundle targets
 `0.229.0` for verification. Bundles cannot enforce a core floor themselves.
 
-The `merchant` soul preset ships with the protoAgent PR adding the catalog row. On older cores
-without that preset, `soul_preset` falls back to the base persona.
+If your host lacks the `merchant` preset, `soul_preset` falls back to the base persona.
 
 Merchant is **held** from the new-agent picker until it has been tested end to end.
 
@@ -74,11 +85,9 @@ preset, paste the persona into **Advanced ▸ Persona** during setup.
 
 ### From the API
 
-Fetch the core persona and send it inline, so the host need not already ship the preset:
+Use the `merchant.md` file from [The rules it keeps](#the-rules-it-keeps).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/protoLabsAI/protoAgent/main/config/soul-presets/merchant.md -o merchant.md
-
 jq -n --rawfile soul merchant.md '{
   name: "merchant",
   bundle: "https://github.com/protoLabsAI/merchant-archetype",
